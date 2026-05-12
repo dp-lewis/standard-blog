@@ -19,3 +19,6 @@ npm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# local design references / scratch
+inspiration/
