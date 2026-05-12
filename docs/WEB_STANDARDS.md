@@ -66,7 +66,7 @@ Clean metadata because it's good hygiene, not because we're chasing rank.
 
 ## Security headers
 
-Served via Apache from `public/.htaccess` (Dreamhost shared hosting). The file is copied to `dist/` at build and applied to every response.
+Served by the host — the reference setup uses Apache and ships `public/.htaccess`, copied to `dist/` at build and applied to every response. A host with a different headers mechanism is fine as long as it can set the directives below; `npm run check:headers` validates whatever file/config holds them.
 
 - **Content-Security-Policy:** strict. `default-src 'self'`; no `unsafe-inline` script; styles from `'self'` (with a hash for any inline style we genuinely need). `frame-ancestors 'none'`. No third-party origins unless explicitly listed and justified here.
 - **Referrer-Policy:** `strict-origin-when-cross-origin`.

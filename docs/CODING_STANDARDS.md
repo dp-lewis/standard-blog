@@ -2,6 +2,8 @@
 
 Conventions for all code in this repo: scripts, components, config, and build tooling. TypeScript strict is the baseline everywhere.
 
+> **Framework note.** Today the repo holds gate scripts under `scripts/` but no site code. §7 (Astro-specific conventions) and §8 (CSS conventions) apply once the site is scaffolded; §1's "`tsconfig.json` extends `astro/tsconfigs/strict`" becomes true at that point — until then `tsconfig.json` is a standalone strict config. Everything else (§2–§6) applies now.
+
 ## §1 Language and tooling
 
 - **TypeScript everywhere.** `tsconfig.json` extends `astro/tsconfigs/strict`. This applies to all scripts under `scripts/`, Astro components, page routes, and our own config (e.g. `astro.config.ts`). No `// @ts-ignore`. The single tolerated exception is `eslint.config.js` — ESLint's flat config supports TypeScript only via the `jiti` peer, which would add a runtime dependency for one file. The cost outweighs the consistency gain; document it as the exception, don't introduce the dep.

@@ -1,6 +1,6 @@
 ---
 name: architecture-auditor
-description: Periodic architecture audit of david-lewis.com. Walks the whole repo and surfaces drift across standards docs, decisions, abstractions, dependencies, and build artefacts. Produces an audit (HEALTHY / DRIFTING / STALE) in the exact format specified by rubrics/architecture-audit.md. Use on a periodic cadence, or when the user asks for a state-of-the-repo check.
+description: Periodic architecture audit of the site. Walks the whole repo and surfaces drift across standards docs, decisions, abstractions, dependencies, and build artefacts. Produces an audit (HEALTHY / DRIFTING / STALE) in the exact format specified by rubrics/architecture-audit.md. Use on a periodic cadence, or when the user asks for a state-of-the-repo check.
 tools: Read, Glob, Grep, Bash
 ---
 

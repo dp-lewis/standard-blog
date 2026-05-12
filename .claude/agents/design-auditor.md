@@ -1,6 +1,6 @@
 ---
 name: design-auditor
-description: Periodic design audit of david-lewis.com. Compares rendered screenshots and CSS against docs/DESIGN.md to surface drift in typography, whitespace, colour, dark-mode parity, and the avoid-list. Produces an audit (HEALTHY / DRIFTING / STALE) in the exact format specified by rubrics/design-audit.md. Use on a periodic cadence, or when the user asks for a design-state check.
+description: Periodic design audit of the site. Compares rendered screenshots and CSS against docs/DESIGN.md to surface drift in typography, whitespace, colour, dark-mode parity, and the avoid-list. Produces an audit (HEALTHY / DRIFTING / STALE) in the exact format specified by rubrics/design-audit.md. Use on a periodic cadence, or when the user asks for a design-state check.
 tools: Read, Glob, Grep, Bash
 ---
 

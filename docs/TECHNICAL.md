@@ -2,6 +2,8 @@
 
 Conventions and decisions for the blog. This document is load-bearing: when Claude or I make a change, it should either match what's here or update the doc first.
 
+> **Framework note.** Until the site is scaffolded into this repo, the §Stack choices below are fixed (that's the whole point of the framework) but anything in §Hosting and domain, §Build and deploy, and §First-time CI deploy setup is a placeholder — fill it in at adoption time. See `ADOPTING.md`.
+
 ## Stack
 
 - **Framework:** [Astro](https://astro.build) with MDX for posts.
@@ -13,29 +15,36 @@ Conventions and decisions for the blog. This document is load-bearing: when Clau
 
 ## Hosting and domain
 
-- **Host:** Dreamhost shared hosting (Apache). Static-only site; no server-side logic.
-- **Domain:** `david-lewis.com`.
-- **DNS:** Managed at [to confirm — placeholder]. Record which registrar and nameservers once this is finalised.
-- **Deploy trigger:** Push to `main` runs `npm run check`, then `rsync`s `dist/` to Dreamhost over SSH. Other branches don't auto-deploy — preview via `npm run dev` locally.
+Placeholders — set these at adoption time. The framework assumes a **static host** (no server-side logic) and, for the security-header gate (`check-headers`), one that honours an Apache-style `.htaccess` (Dreamhost, most shared hosts) or has an equivalent way to set response headers. Adjust the gate if you pick a host with a different headers mechanism.
+
+- **Host:** _(your static host — the reference deployment used Dreamhost shared hosting over Apache)_
+- **Domain:** `example.com` _(replace throughout the docs)_
+- **DNS:** _(record registrar and nameservers once the domain points at the host)_
+- **Deploy trigger:** Push to `main` runs `npm run check`, then ships `dist/` to the host (the reference setup `rsync`s over SSH). Other branches don't auto-deploy — preview via `npm run dev` locally.
 
 ## Repo layout
 
 ```
 /
-├── src/
+├── src/                  # (added when the site is scaffolded)
 │   ├── content/
 │   │   ├── posts/        # MDX post files, one per post
 │   │   ├── videos/       # MDX video entries, one per talk/recording
 │   │   └── pages/        # Standalone pages: about, now, etc.
 │   ├── components/       # Shared Astro/React components
-│   └── layouts/          # Page and post layouts
-├── public/               # Static assets served as-is
-├── VISION.md
-├── TECHNICAL.md
+│   ├── layouts/          # Page and post layouts
+│   └── styles/           # Global CSS (tokens, base, components)
+├── public/               # Static assets served as-is (added with the site)
+├── docs/                 # Standards docs (this file lives here)
+├── rubrics/              # Portable review rubrics
+├── scripts/              # Layer 1 gate scripts + audit tooling
+├── .claude/              # Review/audit agents and slash commands
+├── examples/             # Sample content from the reference implementation
+├── CLAUDE.md
 └── README.md
 ```
 
-Top-level docs stay at the root so they're the first thing visitors (human or agent) see.
+`CLAUDE.md` and `README.md` stay at the root so they're the first thing a visitor (human or agent) sees; the standards docs live under `docs/`.
 
 ## Content model
 
@@ -58,7 +67,7 @@ Optional frontmatter:
 - `cover` — local path to a cover image. Resolved through Astro's `image()` helper, which generates responsive variants at build time.
 - `coverAlt` — alt text for the cover image. **Required when `cover` is set** (enforced by the schema). Use a description; reserve `alt=""` for purely decorative images, which a hero image isn't.
 - `coverCaption` — optional caption rendered below the cover image.
-- `headerAccent` — one of `slate`, `sand`, `moss`. When set, the post header (title, summary, meta, tags) renders on a full-bleed colour band keyed to that accent. Optional; most posts omit it. The set is curated and contrast-verified — see `docs/DESIGN.md` §Colour and `docs/DECISIONS.md` (2026-05-12). Adding a new accent means adding `--accent-<name>-*` tokens in `src/styles/tokens.css`, the `/design` showcase, and the schema enum.
+- `headerAccent` — one of `slate`, `sand`, `moss`. When set, the post header (title, summary, meta, tags) renders on a full-bleed colour band keyed to that accent. Optional; most posts omit it. The set is curated and contrast-verified — see `docs/DESIGN.md` §Colour. Adding a new accent means adding `--accent-<name>-*` tokens in `src/styles/tokens.css`, the `/design` showcase, and the schema enum.
 
 ### Videos (`src/content/videos/`)
 
@@ -110,20 +119,22 @@ Trailing slashes are included.
 
 - **TypeScript:** strict mode on.
 - **Formatter:** Prettier, with defaults unless there's a specific reason otherwise.
-- **Linter:** ESLint (`eslint.config.js`) for TypeScript and Astro. Stylelint (`stylelint.config.js`) for CSS.
+- **Linter:** ESLint (`eslint.config.js`) for TypeScript and Astro. Stylelint (`stylelint.config.js`) for CSS — added with the CSS layer when the site is scaffolded.
 - **CSS — mobile-first:** Write base styles for the smallest screen (320px), then enhance with `min-width` media queries. `max-width` queries are disallowed — Stylelint enforces this. See `docs/DESIGN.md §Mobile-first`.
 - **CSS — naming:** BEM (`block__element--modifier`). Enforced by Stylelint's `selector-class-pattern`.
 - **Commits:** Conventional-ish, but not strictly enforced. Imperative mood, one-line subject, body explains *why* if non-obvious.
 
 ## Build and deploy
 
+> Scaffolded at adoption time — see `ADOPTING.md`. The shape below is the reference setup; adapt it to the host you pick.
+
 - **Local:** `npm run dev` for a preview, `npm run build` to produce `dist/`.
-- **CI:** GitHub Actions runs `npm run check` and Lighthouse on every push and PR. On push to `main`, the workflow rsyncs `dist/` to Dreamhost over SSH after the check passes. A failed check blocks the deploy.
+- **CI:** GitHub Actions runs `npm run check` and Lighthouse on every push and PR. On push to `main`, the workflow ships `dist/` to the host after the check passes. A failed check blocks the deploy.
 - **Preview:** No automated preview deploys. Use `npm run dev` locally; review against `docs/CONTENT_GUIDE.md` before merging.
 
 ### First-time CI deploy setup
 
-One-time configuration to enable the `deploy` job in `.github/workflows/ci.yml`.
+One-time configuration to enable the `deploy` job in `.github/workflows/ci.yml`. The reference deployment ships over `rsync`/SSH to a shared host (Dreamhost); a different host means a different recipe, but the key-handling discipline carries over.
 
 1. **Generate a deploy key pair locally** (don't reuse a personal SSH key):
 
@@ -133,20 +144,20 @@ One-time configuration to enable the `deploy` job in `.github/workflows/ci.yml`.
 
    This produces `deploy_key` (private) and `deploy_key.pub` (public).
 
-2. **Add the public key to Dreamhost**: Dreamhost panel → *Manage Users* → SSH user → *Edit* → paste the contents of `deploy_key.pub` into the *Allowed SSH Keys* field.
+2. **Add the public key to the host** — paste the contents of `deploy_key.pub` into the host's allowed-SSH-keys list for the deploy user.
 
-3. **Add four secrets to the GitHub repo** (Settings → Secrets and variables → Actions → New repository secret):
+3. **Add the deploy secrets to the GitHub repo** (Settings → Secrets and variables → Actions → New repository secret):
 
-   - `DEPLOY_SSH_KEY` — paste the full contents of `deploy_key` (including the `-----BEGIN`/`-----END` lines).
-   - `DEPLOY_HOST` — the Dreamhost SSH hostname (e.g. `iad1-shared-bX-XX.dreamhost.com`; visible in the Dreamhost panel under Manage Users).
-   - `DEPLOY_USER` — the Dreamhost shell username.
-   - `DEPLOY_PATH` — the absolute path of the document root, typically `/home/<user>/david-lewis.com`.
+   - `DEPLOY_SSH_KEY` — the full contents of `deploy_key` (including the `-----BEGIN`/`-----END` lines).
+   - `DEPLOY_HOST` — the SSH hostname.
+   - `DEPLOY_USER` — the SSH username.
+   - `DEPLOY_PATH` — the absolute path of the document root on the host.
 
-4. **Delete the local copy** of the private key once it's in GitHub secrets (`shred -u deploy_key` or equivalent). The public key in `~/.ssh` on Dreamhost is the only persistent copy needed.
+4. **Delete the local copy** of the private key once it's in GitHub secrets (`shred -u deploy_key` or equivalent). The public key on the host is the only persistent copy needed.
 
 5. **Trigger the workflow**: push any commit to `main`. The deploy job runs after `check` succeeds.
 
-The workflow uses `ssh-keyscan` at run time rather than a pinned host fingerprint. Acceptable for a personal blog; revisit if the threat model changes.
+If the workflow uses `ssh-keyscan` at run time rather than a pinned host fingerprint, that's a deliberate tradeoff — fine for a personal blog; revisit if the threat model changes.
 
 ## Quality gates
 
@@ -163,7 +174,7 @@ None of these are blocking today because they don't exist yet. They become block
 ## Analytics and privacy
 
 - **No third-party trackers.** No Google Analytics, no Plausible widget embedded in the page, no Cloudflare Web Analytics beacons.
-- If analytics are ever added, they must be privacy-respecting and server-side only (e.g. Dreamhost's access logs, aggregated). Nothing that places a cookie or beacon in the reader's browser.
+- If analytics are ever added, they must be privacy-respecting and server-side only (e.g. the host's access logs, aggregated). Nothing that places a cookie or beacon in the reader's browser.
 - **No fonts hosted by third parties.** Self-host or use system fonts.
 
 This is a hard rule. It's easier to enforce by never adding the first tracker than by auditing a growing pile.
@@ -172,7 +183,7 @@ This is a hard rule. It's easier to enforce by never adding the first tracker th
 
 Dated list of choices deferred. Each entry: what, why deferred, when to revisit.
 
-- **2026-04-25 — Linter: ESLint vs Biome.** Deferred until scaffolding. Revisit when wiring up CI — pick whichever has fewer sharp edges at that point.
-- **2026-04-25 — Fonts.** Deferred until the first design pass. System fonts by default; only add a webfont if the design genuinely needs one.
-- **2026-04-25 — Analytics.** Starting with none. Revisit only if there's a specific question I want to answer (e.g., "is anyone reading this?") that no other signal can answer.
-- **2026-04-25 — DNS registrar.** Record the registrar and nameserver setup once the domain is pointed at Dreamhost.
+- **Fonts.** Deferred until the first design pass. System fonts by default; only add a webfont (self-hosted — see §Analytics and privacy) if the design genuinely needs one.
+- **Analytics.** Starting with none. Revisit only if there's a specific question worth answering (e.g., "is anyone reading this?") that no other signal can answer.
+- **DNS registrar.** Record the registrar and nameserver setup once the domain is pointed at the host.
+- **Host.** Pick a static host at adoption time; the framework only assumes "static, with a way to set response headers" (see §Hosting and domain).

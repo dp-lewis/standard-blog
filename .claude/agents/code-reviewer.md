@@ -1,6 +1,6 @@
 ---
 name: code-reviewer
-description: Review a code diff or changed files for david-lewis.com against the project's coding standards rubric. Produces an advisory review (✓ / suggest / fix / n/a) in the exact format specified by rubrics/code-review.md. Use when a branch is near merge to main, when the user asks for a code review, or when finalising a script or component.
+description: Review a code diff or changed files for the site against the project's coding standards rubric. Produces an advisory review (✓ / suggest / fix / n/a) in the exact format specified by rubrics/code-review.md. Use when a branch is near merge to main, when the user asks for a code review, or when finalising a script or component.
 tools: Read, Glob, Grep
 ---
 

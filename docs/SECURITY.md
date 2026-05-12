@@ -1,8 +1,10 @@
 # Security
 
-The security stance for david-lewis.com. This doc is the policy; the specific values (CSP directives, header strings, package thresholds) live in the docs they rightly belong to and are cross-referenced here.
+The security stance for the site. This doc is the policy; the specific values (CSP directives, header strings, package thresholds) live in the docs they rightly belong to and are cross-referenced here.
 
 GitHub auto-detects `docs/SECURITY.md` and surfaces it in the repo's Security tab.
+
+> **Framework note.** Cross-references to `public/.htaccess`, `astro.config.ts`, and the `check:*` gates describe the site once scaffolded — the gate scripts already exist in `scripts/`; the site config they check does not yet. The policy itself (no third-party JS/fonts/cookies, strict CSP, no secrets in the repo) applies from day one. Replace the disclosure email below.
 
 ## Stance
 
@@ -10,7 +12,7 @@ The blog is a static, content-only site with **no third-party JavaScript, no rem
 
 - The deployed HTML/CSS/JS itself.
 - Dependencies used to build that output.
-- The deploy pipeline (Dreamhost, GitHub Actions).
+- The deploy pipeline (the static host, GitHub Actions).
 - Secrets that might leak into any of the above.
 
 Most "web app" classes of risk (XSS via user input, CSRF, session hijacking, SSRF) don't apply because the site has no server logic and no user input. The remaining classes — supply-chain compromise, accidental third-party inclusion, header drift, and secret leakage — drive the policy below.
@@ -22,7 +24,7 @@ Cross-references go to the source-of-truth docs.
 | Concern | Measure | Source / enforcement |
 |---|---|---|
 | Third-party scripts/fonts/origins | None permitted on the page | `docs/VISION.md` (Non-goals); `docs/WEB_STANDARDS.md` (Analytics and privacy); enforced by `npm run check:origins` against `dist/` |
-| Content Security Policy | Strict CSP, `default-src 'self'`, `frame-ancestors 'none'`, no `'unsafe-inline'` | `docs/WEB_STANDARDS.md` (Security headers); served via `public/.htaccess`; enforced by `npm run check:headers` |
+| Content Security Policy | Strict CSP, `default-src 'self'`, `frame-ancestors 'none'`, no `'unsafe-inline'` | `docs/WEB_STANDARDS.md` (Security headers); served via `public/.htaccess` (or host equivalent); enforced by `npm run check:headers` |
 | Other security headers | Referrer-Policy, Permissions-Policy (deny-all), HSTS preload, X-Content-Type-Options | Same — `public/.htaccess` + `check:headers` |
 | Dependency vulnerabilities | No high/critical CVEs | `npm run check:audit`; `dependency-review-action` on PRs; both fail the build |
 | Inline styles | Forbidden by CSP; Astro emits external stylesheets only | `astro.config.ts` sets `build.inlineStylesheets: 'never'`; `npm run check:csp` scans built HTML for `style="..."` attrs and `<style>` blocks |
@@ -32,23 +34,23 @@ Cross-references go to the source-of-truth docs.
 
 ## Dependency policy
 
-- **Minimal.** Every new dependency is a decision with a recorded reason in the PR/commit (`docs/CLAUDE.md` working style).
+- **Minimal.** Every new dependency is a decision with a recorded reason in the PR/commit (`CLAUDE.md` working style).
 - **Direct deps only when necessary.** Prefer Astro built-ins or platform features over npm packages for one-off needs.
 - **Audited.** `npm audit --audit-level=high` is part of `npm run check`. High or critical CVEs fail the build.
 - **PR-time review.** GitHub's `dependency-review-action` runs on every PR — surfaces license issues and vuln diffs before merge.
-- **Not yet automated:** scheduled dep updates. `npm outdated` is a future advisory step (see `docs/STANDARDS.md` gaps).
+- **Not yet automated:** scheduled dep updates. `npm outdated` runs as an advisory step (`npm run check:outdated`); a managed updater (Renovate/Dependabot) is a future call (see `docs/STANDARDS.md` gaps).
 
 ## Secret handling
 
-- **No secrets in the repo.** No API keys, no tokens, no `.env` files committed. `.env` and `.env.production` are gitignored.
-- **CI secrets** (e.g. `LHCI_GITHUB_APP_TOKEN` if/when set) live in GitHub Actions secrets, not in the repo.
+- **No secrets in the repo.** No API keys, no tokens, no `.env` files committed. `.env` is gitignored.
+- **CI secrets** (e.g. `LHCI_GITHUB_APP_TOKEN`, the deploy SSH key) live in GitHub Actions secrets, not in the repo.
 - **No third-party services that require keys** are integrated. If one is added, the key handling is decided in the PR introducing it, not retrofitted.
 
 ## Vulnerability disclosure
 
 If you find a security issue:
 
-- **Email:** [mail@david-lewis.com](mailto:mail@david-lewis.com).
+- **Email:** [mail@example.com](mailto:mail@example.com) _(replace with the site owner's address)_.
 - Please do not open a public issue for security-relevant bugs until they're fixed.
 - A response is best-effort — this is a personal site, not a managed service. Expect within a week.
 
@@ -60,8 +62,8 @@ If you find a security issue:
 
 ## Open decisions
 
-Dated list. Each entry: what, why deferred, when to revisit.
+Each entry: what, why deferred, when to revisit. (Add dates once the site is live.)
 
-- **2026-05-09 — Secret-scan in CI.** Currently relying on the absence of secrets-by-policy. A pre-commit or CI scan (e.g. `gitleaks`) would catch accidents. Revisit if any future feature adds a credential.
-- **2026-05-09 — Scheduled dep updates.** Considering Renovate or Dependabot. Decide once the dependency tree settles after the first content phase.
-- **2026-05-09 — HSTS preload submission.** `.htaccess` includes `preload`, but the domain still needs to be submitted to the [HSTS preload list](https://hstspreload.org/). Do this after the first production deploy is stable for a few weeks.
+- **Secret-scan in CI.** Currently relying on the absence of secrets-by-policy. A pre-commit or CI scan (e.g. `gitleaks`) would catch accidents. Revisit if any future feature adds a credential.
+- **Scheduled dep updates.** Renovate or Dependabot. Decide once the dependency tree settles after the first content phase.
+- **HSTS preload submission.** The host config should include `preload`, but the domain still needs to be submitted to the [HSTS preload list](https://hstspreload.org/). Do this after the first production deploy is stable for a few weeks.

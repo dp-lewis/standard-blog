@@ -4,9 +4,9 @@ Instructions for any agent — AI or human — working in this repo.
 
 ## Orientation
 
-This repo is the source for [david-lewis.com](https://david-lewis.com). The repo-level docs are the contract; read them before making non-trivial changes.
+This repo is a **standards framework** for building a content-first blog — the docs, rubrics, review agents, and deterministic gates, without the site itself. The eventual site is scaffolded *inside* this repo (Astro + MDX + TypeScript strict + plain CSS, static-hosted). Until then, parts of these docs describe a stack and a deployment that don't exist yet; treat those as the spec the site must meet, written in the present tense on purpose. Identity is left as placeholders (`example.com`, `mail@example.com`); host/domain/CI specifics are flagged as decisions to make at adoption time. See [`ADOPTING.md`](ADOPTING.md).
 
-All standards docs live in [`docs/`](docs/). **Read in this order:**
+The repo-level docs are the contract; read them before making non-trivial changes. All standards docs live in [`docs/`](docs/). **Read in this order:**
 
 1. [`docs/VISION.md`](docs/VISION.md) — what the blog is, who it's for, the editorial bar.
 2. [`docs/TECHNICAL.md`](docs/TECHNICAL.md) — stack, layout, content model, conventions.
@@ -60,7 +60,7 @@ The absence of friction is not the absence of obligation. If a project says "Typ
 
 ## Commits
 
-- Run `npm run check` before every commit. Fix all failures first; never commit with a failing suite.
+- Run `npm run check` before every commit. Fix all failures first; never commit with a failing suite. (Today `check` covers format, lint, typecheck, the test suite, `check:rubrics`, and `npm audit`. The site-scanning gates and `build` join it once the site is scaffolded — see `docs/STANDARDS.md`.)
 - One logical change per commit.
 - Imperative subject, under ~70 chars.
 - Body explains *why* when it's not obvious from the diff.
@@ -69,9 +69,9 @@ The absence of friction is not the absence of obligation. If a project says "Typ
 
 ## Quality checklist for a post
 
-Before merging a post to `main`:
+Before merging a post to `main` (the gate names below are reserved in `docs/TECHNICAL.md`; some don't exist until the site is built):
 
-- [ ] `npm run check` passes (build, link-check, image-check, spellcheck, a11y-basic, metadata-check).
+- [ ] `npm run check` passes (once built: build, link-check, image-check, spellcheck, a11y-basic, metadata-check).
 - [ ] Frontmatter has: `title`, `date`, `summary`, `tags`, `draft: false`.
 - [ ] Filename (= slug) is kebab-case and final. (It can never change.)
 - [ ] Images have alt text; external images are mirrored locally if at risk of rot.

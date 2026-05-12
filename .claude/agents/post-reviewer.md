@@ -1,6 +1,6 @@
 ---
 name: post-reviewer
-description: Review a draft blog post for david-lewis.com against the project's editorial rubric. Produces an advisory review (✓ / suggest / fix / n/a) in the exact format specified by rubrics/post-review.md. Use when a draft is near merge to main, when the user asks for a review, or when finalising a post.
+description: Review a draft blog post for the site against the project's editorial rubric. Produces an advisory review (✓ / suggest / fix / n/a) in the exact format specified by rubrics/post-review.md. Use when a draft is near merge to main, when the user asks for a review, or when finalising a post.
 tools: Read, Glob, Grep
 ---
 

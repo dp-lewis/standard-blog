@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "version": "0.0.1",
+  "description": "A reusable standards framework for a content-first Astro blog: docs, rubrics, review agents, and deterministic gates. See ADOPTING.md.",
   "engines": {
     "node": ">=22.12.0"
   },
@@ -19,6 +20,7 @@
     "check:csp": "node scripts/check-csp.ts",
     "check:meta": "node scripts/check-meta.ts",
     "check:weight": "node scripts/check-weight.ts",
+    "check:lighthouse": "lhci autorun",
     "audit:screenshots": "node scripts/audit-screenshots.ts",
     "build:og": "node scripts/build-og-default.ts",
     "test": "node --test scripts/*.test.ts scripts/lib/*.test.ts",
@@ -27,6 +29,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@lhci/cli": "^0.15.1",
     "@types/node": "^25.6.0",
     "eslint": "^10.2.1",
     "globals": "^17.5.0",

@@ -1,6 +1,13 @@
 # dependencies
 node_modules/
 
+# build output (once the site is scaffolded)
+dist/
+.astro/
+
+# lighthouse-ci local reports
+.lighthouseci/
+
 # logs
 npm-debug.log*
 
