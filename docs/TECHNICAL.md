@@ -2,8 +2,6 @@
 
 Conventions and decisions for the blog. This document is load-bearing: when Claude or I make a change, it should either match what's here or update the doc first.
 
-> **Framework note.** Until the site is scaffolded into this repo, the §Stack choices below are fixed (that's the whole point of the framework) but anything in §Hosting and domain, §Build and deploy, and §First-time CI deploy setup is a placeholder — fill it in at adoption time. See `ADOPTING.md`.
-
 ## Stack
 
 - **Framework:** [Astro](https://astro.build) with MDX for posts.

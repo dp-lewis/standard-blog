@@ -16,14 +16,3 @@ This file is reset for the framework: it carries only the standing decisions bak
 
 ---
 
-## Framework — Stack: Astro + MDX + TypeScript strict + plain CSS
-
-**Decision:** The site is built with [Astro](https://astro.build), posts and videos as MDX, all code in TypeScript strict mode, styling in plain CSS (tokens + BEM, mobile-first) — no Tailwind, no CSS-in-JS, no alternative framework. This is fixed: it's the substance of the framework, not a default to revisit lightly. See `docs/TECHNICAL.md` §Stack.
-
-**Why:** The blog is content-first, mostly static, occasionally wants a component for an interactive demo, and needs to be quick to publish. Astro hits that middle ground — Hugo builds faster but is harder to extend with components; Next.js is more powerful but its server/runtime features are baggage for a static blog. First-class MDX matters for the mixed-format approach in `docs/VISION.md`. TypeScript strict everywhere (including build scripts) and plain CSS keep the dependency surface — and the third-party-origin surface — small, which several gates depend on.
-
-**Tradeoff:** Anyone adopting the framework inherits this stack; it's not a menu. A future project that genuinely wants a different framework should fork the *standards* (the docs and rubrics are largely portable) rather than bend this repo. Plain CSS means no utility-class ergonomics; that's deliberate (`docs/DESIGN.md`, `CLAUDE.md` "What NOT to do").
-
-**Revisit when:** Astro stops being maintained, or a hard requirement appears that it can't meet without significant workarounds. A passing preference for a different tool is not a trigger.
-
-**Review by:** 2028-05.

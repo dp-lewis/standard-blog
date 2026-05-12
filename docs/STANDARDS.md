@@ -4,8 +4,6 @@ The map. For every quality dimension this framework prescribes, this doc capture
 
 This is the index, not the rules. The rules live in the source docs (`VISION.md`, `TECHNICAL.md`, `WEB_STANDARDS.md`, `CONTENT_GUIDE.md`, `SECURITY.md`, `CODING_STANDARDS.md`, `DESIGN.md`, future `OBSERVABILITY.md`). Update this map whenever a source doc, gate, or rubric is added or removed — otherwise it lies.
 
-> **Live vs. staged.** Before the site is scaffolded, the Layer 1 gates that run are: `npm run check` (format, lint, typecheck, tests, `check:rubrics`, `npm audit`). The site-scanning gates named below — `check:origins`, `check:headers`, `check:csp`, `check:meta`, `check:weight`, `check:lighthouse`, `astro check`, `build`, and the `audit:*` tooling — are written and tested but inert until a built `dist/` exists; wiring them into `npm run check` is part of adoption (`ADOPTING.md`). Until then, treat their rows as the spec.
-
 ## The map
 
 | Domain | The bar | Source | Layer 1 (deterministic) | Layer 2 (AI review) | Gaps |

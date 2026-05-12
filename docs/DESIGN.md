@@ -1,7 +1,5 @@
 # Design
 
-> **Adopting this:** like `VISION.md`, this is a worked example you should make your own — the personality, typography roles, colour, and avoid-list below are the reference implementation's choices. Keep the *structure* (a role table, mobile-first, an explicit avoid-list, contrast targets that the a11y gate can check); swap the specifics. The `headerAccent` enum in `src/content.config.ts`, the `design-auditor` rubric, and `docs/TECHNICAL.md` all key off this doc, so keep the section headings.
-
 The visual direction for the site. This doc captures intent, not implementation. CSS, specific measurements, and font choices belong in the code; this doc explains what the code should feel like and why.
 
 ## Personality

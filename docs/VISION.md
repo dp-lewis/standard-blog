@@ -1,7 +1,5 @@
 # Vision
 
-> **Adopting this:** of all the docs, this one is most yours to rewrite. It states who the blog is for, the editorial bar, and the non-goals — and that's a personal call. The text below is the reference implementation's vision, kept as a worked example of the shape a good `VISION.md` takes. Replace it with your own before you ship; the other docs cite it, so keep the section headings.
-
 ## What this is
 
 A personal blog at `example.com`. Mixed format: technical writing, essays, career-relevant pieces, and learning-in-public notes. Deliberately not single-topic — the connective tissue is that I wrote it, not that it fits a niche.

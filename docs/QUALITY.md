@@ -2,8 +2,6 @@
 
 How the blog's quality layer is structured. Companion to `TECHNICAL.md`, which names the checks; this doc explains *where* each check lives and *why*.
 
-> **Framework note.** Some checks named below run today (`npm run check`: format, lint, typecheck, tests, `check:rubrics`, `npm audit`); the site-scanning gates and the reserved content checks (`build`, `link-check`, `image-check`, `spellcheck`, `a11y-basic`, `metadata-check`) light up when the site is scaffolded. The two-layer model — portable tooling is the gate, AI review is advisory — holds regardless. See `docs/STANDARDS.md` for the live/staged split and `ADOPTING.md`.
-
 ## Two layers
 
 Quality is enforced in two distinct layers, and the split is deliberate.
