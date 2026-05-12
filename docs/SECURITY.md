@@ -4,8 +4,6 @@ The security stance for the site. This doc is the policy; the specific values (C
 
 GitHub auto-detects `docs/SECURITY.md` and surfaces it in the repo's Security tab.
 
-> **Framework note.** Cross-references to `public/.htaccess`, `astro.config.ts`, and the `check:*` gates describe the site once scaffolded — the gate scripts already exist in `scripts/`; the site config they check does not yet. The policy itself (no third-party JS/fonts/cookies, strict CSP, no secrets in the repo) applies from day one. Replace the disclosure email below.
-
 ## Stance
 
 The blog is a static, content-only site with **no third-party JavaScript, no remote fonts, no cookies, no analytics on the page**. The attack surface is therefore narrow:
