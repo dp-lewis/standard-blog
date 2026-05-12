@@ -1,0 +1,39 @@
+{
+  "name": "standard-blog",
+  "private": true,
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "check": "npm run check:format && npm run check:lint && npm run check:typecheck && npm run test && npm run check:rubrics && npm run check:audit",
+    "check:format": "prettier --check .",
+    "check:lint": "eslint .",
+    "check:typecheck": "tsc --noEmit",
+    "check:rubrics": "node scripts/check-rubrics.ts",
+    "check:audit": "npm audit --audit-level=high",
+    "check:outdated": "npm outdated || true",
+    "check:origins": "node scripts/check-origins.ts",
+    "check:headers": "node scripts/check-headers.ts",
+    "check:csp": "node scripts/check-csp.ts",
+    "check:meta": "node scripts/check-meta.ts",
+    "check:weight": "node scripts/check-weight.ts",
+    "audit:screenshots": "node scripts/audit-screenshots.ts",
+    "build:og": "node scripts/build-og-default.ts",
+    "test": "node --test scripts/*.test.ts scripts/lib/*.test.ts",
+    "format": "prettier --write .",
+    "lint": "eslint . --fix"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^25.6.0",
+    "eslint": "^10.2.1",
+    "globals": "^17.5.0",
+    "playwright": "^1.59.1",
+    "prettier": "^3.8.3",
+    "sharp": "^0.34.5",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.59.1"
+  }
+}
